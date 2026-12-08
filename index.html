@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mood Tracker UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+<header class="hero"><h1>MOOD TRACKER UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+<div class="comparison">
+<section class="demo">
+<h2>BASIC MOOD TRACKER UI</h2>
+<article class="basic-card">
+  <h3>How are you feeling?</h3><p class="sub">Choose your mood for today</p>
+  <div class="basic-moods" id="basicMoods">
+    <button class="mood-face" data-mood="Very Sad" aria-label="Very Sad"><span class="face">☹</span></button>
+    <button class="mood-face" data-mood="Sad" aria-label="Sad"><span class="face">🙁</span></button>
+    <button class="mood-face" data-mood="Okay" aria-label="Okay"><span class="face">😐</span></button>
+    <button class="mood-face" data-mood="Happy" aria-label="Happy"><span class="face">🙂</span></button>
+    <button class="mood-face active" data-mood="Very Happy" aria-label="Very Happy"><span class="face">😄</span></button>
+  </div>
+  <label class="basic-note"><span>▢</span><input id="basicNote" maxlength="200" placeholder="Lorem ipsum dolor sit amet, consectetur adipiscing elit..."></label>
+  <div class="basic-categories" id="basicCategories">
+    <button data-category="Health">Health</button><button data-category="Work">Work</button><button data-category="Family">Family</button><button class="active" data-category="Sleep">Sleep</button><button data-category="Social">Social</button>
+  </div>
+  <button class="basic-submit" id="basicSubmit">Log Mood <span>→</span></button>
+  <p class="feedback" id="basicFeedback" aria-live="polite"></p>
+</article>
+</section>
+
+<section class="demo premium-demo">
+<h2>PREMIUM MOOD TRACKER UI</h2>
+<article class="premium-card">
+  <div class="premium-top">
+    <div><h3>How are you feeling?</h3><p class="sub">Take a moment to check in with yourself</p></div>
+    <label class="date-select"><span>▣</span><input id="moodDate" type="date" aria-label="Mood date"></label>
+  </div>
+  <div class="premium-moods" id="premiumMoods">
+    <button class="premium-mood" data-mood="Very Sad"><span class="premium-face face-very-sad"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></span><span class="mood-label">Very Sad</span></button>
+    <button class="premium-mood" data-mood="Sad"><span class="premium-face face-sad"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></span><span class="mood-label">Sad</span></button>
+    <button class="premium-mood active" data-mood="Okay"><span class="premium-face face-okay"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></span><span class="mood-label">Okay</span></button>
+    <button class="premium-mood" data-mood="Happy"><span class="premium-face face-happy"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></span><span class="mood-label">Happy</span></button>
+    <button class="premium-mood" data-mood="Very Happy"><span class="premium-face face-very-happy"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></span><span class="mood-label">Very Happy</span></button>
+  </div>
+  <label class="premium-note input-box"><span class="pencil">✎</span><textarea id="premiumNote" maxlength="200" placeholder="Share what's on your mind..."></textarea><small><span id="charCount">0</span>/200</small></label>
+  <div class="premium-categories" id="premiumCategories">
+    <button data-category="Work">▣ &nbsp;Work</button><button data-category="Family">♟ &nbsp;Family</button><button class="active" data-category="Health">♡ &nbsp;Health</button><button data-category="Sleep">☾ &nbsp;Sleep</button><button data-category="Social">♣ &nbsp;Social</button>
+  </div>
+  <div class="today-summary"><span class="summary-icon">⌁</span><div><strong>Today's mood</strong><small id="todayMood">Okay · 3 days in a row</small></div><span class="chevron">›</span></div>
+  <button class="premium-submit" id="premiumSubmit"><span>☻</span> Log Mood <b>→</b></button>
+  <p class="feedback premium-feedback" id="premiumFeedback" aria-live="polite"></p>
+</article>
+</section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<section class="code-grid" aria-label="Readable code snippets from the video">
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>HTML</b></div><pre><code>&lt;div class="mood-card premium-card"&gt;
+  &lt;div class="premium-mood-section"&gt;
+    &lt;div class="premium-mood-list"&gt;
+      &lt;button class="premium-mood active"&gt;
+        &lt;span class="premium-face face-okay"&gt;
+          &lt;i class="eye eye-left"&gt;&lt;/i&gt;
+          &lt;i class="eye eye-right"&gt;&lt;/i&gt;
+          &lt;i class="mouth"&gt;&lt;/i&gt;
+        &lt;/span&gt;
+        &lt;span class="mood-label"&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="premium-note input-box"&gt;&lt;/div&gt;
+  &lt;div class="category-list premium-categories"&gt;
+    &lt;button class="category-pill"&gt;Work&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button class="premium-submit submit-button"&gt;Log Mood&lt;/button&gt;
+  &lt;div class="success-message"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>CSS</b></div><pre><code><em>.premium-mood.active .premium-face</em> {
+  color: #ffffff;
+  background: linear-gradient(135deg,
+    #9d52f5, #536dff);
+  transform: translateY(-5px) scale(1.08);
+  box-shadow: 0 14px 28px rgba(116,75,239,.28),
+    0 0 0 7px rgba(139,77,255,.09),
+    0 0 0 14px rgba(139,77,255,.035);
+}
+
+<em>.premium-mood.active .mood-label</em> {
+  color: #ffffff;
+}
+
+<em>.input-box:focus-within</em> {
+  border-color: #9aaaff;
+  box-shadow: 0 0 0 4px rgba(83,109,255,.07);
+}
+
+<em>.premium-submit</em> {
+  background: linear-gradient(100deg,
+    #873de2, #7656f4, #4eabff);
+  box-shadow: 0 12px 25px rgba(113,74,230,.22),
+    inset 0 1px 1px rgba(255,255,255,.22);
+}</code></pre></div>
+<div class="code-window js-code"><div class="window-head"><i></i><i></i><i></i><b>JavaScript</b></div><pre><code>premiumMoods.forEach(mood =&gt; mood.addEventListener("click", () =&gt; {
+  premiumMoods.forEach(item =&gt; item.classList.remove("active"));
+  mood.classList.add("active");
+}));</code></pre></div>
+</section>
+<footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
